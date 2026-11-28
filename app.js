@@ -236,6 +236,19 @@
         else { phase = '초성 접촉'; note = kind === 'tap' ? '혀끝이 윗잇몸을 한 번 가볍게 칩니다.' : kind === 'lateral' ? '혀끝이 윗잇몸에 닿고 공기는 혀 옆을 지납니다.' : `${placeNames[place]}에서 입길을 막습니다.`; }
       }
       if (t >= 2.30) { phase = '자세 유지'; note = '음절의 마지막 위치입니다.'; }
+      const beatIndex = t < .47 ? 0 : t < release ? 1 : t < vowelStart ? 2 : 3;
+      const beatNotes = [
+        '01 준비 · 혀와 입술이 목표 조음 위치로 이동합니다.',
+        '02 접촉 · 자음의 막힘 또는 좁은 틈을 만듭니다.',
+        '03 풀림 · 막힘이 풀리며 공기 흐름과 성대 상태가 바뀝니다.',
+        '04 유지 · 모음 자세와 받침의 끝 위치를 확인합니다.'
+      ];
+      root.querySelectorAll('[data-beat]').forEach(item => {
+        const activeBeat = Number(item.dataset.beat) === beatIndex;
+        item.classList.toggle('is-active', activeBeat);
+        item.setAttribute('aria-current', activeBeat ? 'step' : 'false');
+      });
+      el('beat-caption').textContent = unit ? beatNotes[beatIndex] : '발화를 선택하면 네 박자 설계를 표시합니다.';
       const cue = `${index}/${unit?.spoken}/${phase}/${note}/${Boolean(comparison)}`;
       if (cue !== lastCue) {
         lastCue = cue;

@@ -60,6 +60,25 @@
       </label>
     </div>
     <p class="status" data-status role="status" hidden></p>
+    <section class="director-board" aria-labelledby="director-board-title">
+      <div>
+        <p class="director-kicker">발화 장면 설계</p>
+        <h3 id="director-board-title">한 음절을 네 박자로 나눠 관찰합니다</h3>
+        <p class="director-copy">생성 영상처럼 한 장면에 여러 동작을 섞지 않습니다. 아래 순서는 3D 조음 모형의 재생 위치와 함께 바뀝니다.</p>
+      </div>
+      <ol class="beat-list" aria-label="발화 네 박자">
+        <li data-beat="0"><strong>01 준비</strong><span>혀·입술이 목표 위치로 이동</span></li>
+        <li data-beat="1"><strong>02 접촉</strong><span>막힘 또는 좁은 틈을 형성</span></li>
+        <li data-beat="2"><strong>03 풀림</strong><span>공기와 성대 움직임을 관찰</span></li>
+        <li data-beat="3"><strong>04 유지</strong><span>모음 자세와 끝소리를 확인</span></li>
+      </ol>
+      <p class="beat-caption" data-beat-caption aria-live="polite">재생을 시작하면 현재 박자를 표시합니다.</p>
+      <div class="asset-board" aria-label="재사용 기준 자산">
+        <article><strong>기준 인물</strong><span>정지 얼굴 모형</span><small>눈·코·입술·목 위치를 매 장면 동일하게 유지</small></article>
+        <article><strong>구강 공간</strong><span>옆 단면</span><small>혀, 치아, 입천장, 기도 경로를 같은 좌표계에서 관찰</small></article>
+        <article><strong>발성 공간</strong><span>성대 상면</span><small>성문 열림과 성대 진동을 별도 화면에서 비교</small></article>
+      </div>
+    </section>
     <div class="views" data-views hidden>
       <figure class="viewport"><canvas data-mouth role="img" aria-label="입과 목의 3D 옆 단면. 마우스 또는 손가락으로 드래그하면 돌려 볼 수 있습니다."></canvas><figcaption>입과 목 · 옆 단면 · 드래그하여 돌려 보기</figcaption></figure>
       <figure class="viewport"><canvas data-folds role="img" aria-label="위에서 본 성대와 성문"></canvas><figcaption>성대 · 위에서</figcaption></figure>
